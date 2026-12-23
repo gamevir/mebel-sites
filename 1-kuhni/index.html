@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тал. Кухни на заказ в Алматы: соберите свою и узнайте цену</title>
+<meta name="description" content="Кухни на заказ в Алматы. Выберите длину, фасады и цвет, сразу увидите примерную цену. Замер, проект, изготовление и монтаж.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script>
+/* ===== НАСТРОЙКИ КЛИЕНТА: меняйте только этот блок ===== */
+const CONFIG = {
+  name: "Тал",
+  whatsapp: "",                 // например "77011234567". Пока пусто, сайт работает в демо-режиме
+  phoneText: "+7 700 000 00 00",
+  address: "Алматы, адрес шоурума",
+  hours: "Ежедневно с 10:00 до 19:00",
+  // цены за погонный метр, тенге
+  materials: {
+    ldsp:  { label: "ЛДСП",        price: 120000 },
+    film:  { label: "МДФ в плёнке", price: 170000 },
+    enamel:{ label: "МДФ в эмали",  price: 240000 }
+  },
+  tops: { ldsp: { label: "Ламинат", price: 18000 }, quartz: { label: "Кварц", price: 95000 } },
+  uppers: { none: { label: "Без верхних", k: .65 }, std: { label: "Обычные", k: 1 }, high: { label: "До потолка", k: 1.2 } },
+  // этапы, рабочие дни
+  steps: [
+    { t: "Замер", d: 1, x: "Приезжаем с лазерным дальномером, отмечаем воду, газ и розетки." },
+    { t: "Проект", d: 4, x: "Рисуем кухню, согласуем каждый ящик. После подписи цена не меняется." },
+    { t: "Изготовление", d: 20, x: "Пилим, кромим, красим и собираем модули в цехе." },
+    { t: "Монтаж", d: 2, x: "Ставим, подключаем мойку и технику, увозим мусор." }
+  ]
+};
+</script>
+<style>
+:root{--front:#7a2436;--wall:#efd9da;--ink:#2a1218;--on:#fff;--paper:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.55 Geologica,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3,p{margin:0}
+h1{font-weight:500;font-size:clamp(2.1rem,5vw,4.1rem);line-height:1.04;letter-spacing:-.035em;max-width:15ch;text-wrap:balance}
+h2{font-weight:500;font-size:clamp(1.7rem,3.2vw,2.6rem);line-height:1.12;letter-spacing:-.025em;max-width:20ch;text-wrap:balance}
+h3{font-weight:500;font-size:1.15rem}
+a{color:inherit}
+.w{width:min(1240px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--front);outline-offset:3px}
+.hero{background:var(--wall);transition:background .45s}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-weight:700;font-size:1.6rem;letter-spacing:-.05em;text-decoration:none}
+header nav{display:flex;gap:28px;align-items:center}
+header nav a{text-decoration:none}header nav a:hover{text-decoration:underline}
+.intro{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:end;padding:28px 0 8px}
+.intro p{max-width:38ch}
+#scene{display:block;width:100%;height:auto}
+.panel{background:var(--front);color:var(--on);transition:background .45s,color .45s}
+.panel :focus-visible{outline-color:var(--on)}
+.controls{display:grid;grid-template-columns:repeat(12,1fr);gap:26px 32px;padding:30px 0 34px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.lab{padding:0;margin-bottom:10px;font-weight:500;display:flex;justify-content:space-between;width:100%}
+.c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}.c3{grid-column:span 3}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:block;padding:9px 14px;border:1.5px solid color-mix(in srgb,currentColor 45%,transparent);border-radius:3px;font-size:.95rem}
+.seg input:checked+span{background:var(--on);color:var(--front);border-color:var(--on)}
+.seg input:focus-visible+span{outline:3px solid var(--on);outline-offset:3px}
+.sw span{width:44px;height:44px;padding:0;border-radius:3px;background:var(--c)!important;border:1.5px solid color-mix(in srgb,var(--on) 55%,transparent)}
+.sw input:checked+span{box-shadow:0 0 0 3px var(--front),0 0 0 6px var(--on)}
+input[type=range]{width:100%;accent-color:var(--on);height:28px;margin:0}
+.total{grid-column:1/-1;display:flex;gap:24px 40px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:1.5px solid color-mix(in srgb,currentColor 35%,transparent);padding-top:24px}
+.sum{font-size:clamp(1.7rem,3.6vw,2.9rem);font-weight:500;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.total small{display:block;font-size:.95rem;margin-top:6px}
+.btn{font:500 1.05rem/1 inherit;font-family:inherit;border:0;border-radius:3px;padding:18px 26px;cursor:pointer;background:var(--on);color:var(--front);text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(.93)}
+section{padding:clamp(64px,9vw,120px) 0 0}
+.two{display:grid;grid-template-columns:1fr 1.6fr;gap:40px 64px}
+.inc{columns:2;column-gap:48px;padding:0;margin:0;list-style:none}
+.inc li{break-inside:avoid;padding:0 0 18px}
+.inc b{font-weight:500;display:block}
+.scroll{overflow-x:auto;margin-top:36px}
+table{border-collapse:collapse;width:100%;min-width:680px;text-align:left}
+th,td{padding:16px 20px 16px 0;vertical-align:top;border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+th{font-weight:500}tbody th{width:20%}
+.time{display:flex;gap:4px;margin-top:40px}
+.time div{flex:var(--d) 1 0;min-width:0}
+.bar{height:56px;background:var(--front);transition:background .45s}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:26px 0 0;padding:0;list-style:none}
+.steps span{display:block;margin:2px 0 8px}
+details{border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+summary{cursor:pointer;padding:18px 0;font-weight:500;font-size:1.1rem}
+details p{padding:0 0 22px;max-width:65ch}
+.ask{background:var(--wall);margin-top:clamp(64px,9vw,120px);padding:clamp(48px,7vw,88px) 0;transition:background .45s}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form label{font-weight:500;display:block}
+form input,form textarea{width:100%;margin-top:8px;font:inherit;padding:14px;border:1.5px solid var(--ink);border-radius:3px;background:#fff;color:inherit}
+form .f{grid-column:1/-1}
+form .btn,dialog .btn{background:var(--ink);color:#fff}
+.err{color:#a3121f;font-weight:500;min-height:1.5em}
+footer{padding:32px 0;display:flex;flex-wrap:wrap;gap:8px 36px}
+dialog{border:0;border-radius:4px;padding:32px;max-width:520px;color:var(--ink)}
+dialog::backdrop{background:rgb(20 10 14/.55)}
+dialog pre{white-space:pre-wrap;font:inherit;background:var(--wall);padding:18px;margin:16px 0}
+@media(max-width:860px){
+ .intro,.two{grid-template-columns:1fr}
+ .controls{grid-template-columns:minmax(0,1fr)}
+ .c5,.c4,.c3,.c7{grid-column:1/-1}
+ header nav a:not(.tel){display:none}
+ .steps{grid-template-columns:1fr 1fr}
+ .inc{columns:1}
+}
+@media(max-width:520px){form,.steps{grid-template-columns:1fr}.total .btn{width:100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="w">
+    <header>
+      <a class="logo" href="#top" id="top" data-c="name"></a>
+      <nav><a href="#materials">Фасады</a><a href="#time">Сроки</a><a href="#faq">Вопросы</a><a class="tel" href="#ask" data-c="phoneText"></a></nav>
+    </header>
+    <div class="intro">
+      <h1>Соберите кухню и сразу узнайте цену</h1>
+      <p>Подвигайте длину, выберите фасады и цвет. Кухня изменится на рисунке, а сумма посчитается по нашему прайсу.</p>
+    </div>
+    <svg id="scene" role="img" aria-labelledby="sceneT"></svg>
+  </div>
+</div>
+<div class="panel">
+  <div class="w controls">
+    <div class="c5"><label class="lab" for="len"><span>Длина кухни</span><output id="lenO"></output></label>
+      <input type="range" id="len" min="2" max="5" step="0.1" value="3.6">
+      <small>Угловая? Сложите длины обеих стен.</small></div>
+    <fieldset class="c4"><legend>Фасады</legend><div class="seg" id="materials_"></div></fieldset>
+    <fieldset class="c3"><legend>Столешница</legend><div class="seg" id="tops_"></div></fieldset>
+    <fieldset class="c5"><legend><span>Цвет</span><span id="colorO"></span></legend><div class="seg sw" id="colors_"></div></fieldset>
+    <fieldset class="c7"><legend>Верхние шкафы</legend><div class="seg" id="uppers_"></div></fieldset>
+    <div class="total">
+      <div aria-live="polite"><div class="sum" id="sum"></div><small>Предварительно, без техники. Точную цену назовём после замера.</small></div>
+      <a class="btn" href="#ask">Записаться на замер</a>
+    </div>
+  </div>
+</div>
+
+<main>
+<section><div class="w two">
+  <h2>Что входит в эту сумму</h2>
+  <ul class="inc">
+    <li><b>Корпуса из влагостойкой ЛДСП</b>Кромка на всех торцах, даже на тех, которых не видно.</li>
+    <li><b>Петли и ящики с доводчиками</b>Закрываются тихо и не хлопают.</li>
+    <li><b>Столешница и плинтус</b>С вырезами под мойку и варочную панель.</li>
+    <li><b>Доставка и подъём</b>В пределах города, на любой этаж.</li>
+    <li><b>Монтаж</b>Выравниваем по уровню, даже если стены кривые.</li>
+    <li><b>Чего в сумме нет</b>Техники, мойки, смесителя и переноса розеток. Подскажем размеры, купите где удобно.</li>
+  </ul>
+</div></section>
+
+<section id="materials"><div class="w">
+  <h2>Чем отличаются фасады</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Сравнение фасадов"><table>
+    <thead><tr><td></td><th scope="col">ЛДСП</th><th scope="col">МДФ в плёнке</th><th scope="col">МДФ в эмали</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Как выглядит</th><td>Ровный цвет или рисунок дерева, видна кромка</td><td>Можно с фрезеровкой, края закруглены</td><td>Любой цвет по каталогу, гладкая окраска без кромки</td></tr>
+      <tr><th scope="row">Рядом с духовкой</th><td>Держится хорошо</td><td>Плёнка может отойти от жара, нужен зазор</td><td>Держится хорошо</td></tr>
+      <tr><th scope="row">Царапины и сколы</th><td>Мелкие почти не видны</td><td>Глубокие не убрать, меняем фасад</td><td>Боится ударов, но скол можно подкрасить</td></tr>
+      <tr><th scope="row">Кому подойдёт</th><td>Квартира под аренду, строгий бюджет</td><td>Классическая кухня без лишних трат</td><td>Кухня для себя надолго</td></tr>
+      <tr><th scope="row">Цена за метр</th><td id="p_ldsp"></td><td id="p_film"></td><td id="p_enamel"></td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section id="time"><div class="w">
+  <h2 id="timeH"></h2>
+  <div class="time" id="bars" aria-hidden="true"></div>
+  <ol class="steps" id="steps"></ol>
+</div></section>
+
+<section id="faq"><div class="w two">
+  <h2>О чём спрашивают до замера</h2>
+  <div>
+    <details open><summary>Насколько точен расчёт на сайте?</summary><p>Он считает по длине и материалам. На итог влияют число ящиков, механизмы и сложные углы. Поэтому мы показываем вилку, а твёрдую цену пишем в договоре после проекта.</p></details>
+    <details><summary>Ремонт ещё не закончен. Когда звать на замер?</summary><p>Первый раз зовите до электрики и плитки: дадим схему розеток и выводов воды. Чистовой замер сделаем, когда стены и пол готовы.</p></details>
+    <details><summary>Можно подобрать под мою технику?</summary><p>Да. Пришлите модели до проекта, и мы заложим точные размеры и вентиляцию.</p></details>
+    <details><summary>Что если что-то сломается?</summary><p>Напишите в WhatsApp с фото. Условия гарантии прописаны в договоре.</p></details>
+  </div>
+</div></section>
+
+<div class="ask" id="ask"><div class="w two">
+  <div><h2>Запишитесь на замер</h2><p style="margin-top:16px;max-width:36ch">Ваш расчёт приложится к заявке. Напишем в WhatsApp и согласуем время.</p></div>
+  <form id="form" novalidate>
+    <label>Имя<input name="n" autocomplete="name" required></label>
+    <label>Телефон<input name="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __" required></label>
+    <label class="f">Что важно учесть<textarea name="m" rows="3" placeholder="Например: угловая, газовый котёл на стене"></textarea></label>
+    <div class="f err" id="err" role="alert"></div>
+    <div class="f"><button class="btn">Отправить в WhatsApp</button></div>
+  </form>
+</div></div>
+</main>
+<footer class="w"><span data-c="address"></span><span data-c="hours"></span><span data-c="phoneText"></span></footer>
+
+<dialog id="dlg"><h3>Демо-режим</h3><p>Номер WhatsApp не указан. С номером клиента откроется чат с таким сообщением:</p><pre id="dlgT"></pre><button class="btn" onclick="dlg.close()">Закрыть</button></dialog>
+
+<script>
+const $=s=>document.querySelector(s), fmt=n=>Math.round(n).toLocaleString("ru-RU")+" ₸";
+document.querySelectorAll("[data-c]").forEach(e=>e.textContent=CONFIG[e.dataset.c]);
+const colors={
+ cherry:{label:"Вишня",f:"#7a2436",w:"#efd9da",i:"#2a1218",o:"#fff"},
+ sage:{label:"Шалфей",f:"#4f6f58",w:"#dbe6da",i:"#16241a",o:"#fff"},
+ blue:{label:"Синий",f:"#2b4a78",w:"#d3dfed",i:"#101d30",o:"#fff"},
+ mustard:{label:"Горчица",f:"#dda62d",w:"#f7ebc9",i:"#2c2006",o:"#2c2006"},
+ white:{label:"Белый",f:"#f6f7f6",w:"#bccbd0",i:"#17262b",o:"#17262b"},
+ graphite:{label:"Графит",f:"#3a4145",w:"#d6dbdd",i:"#15191b",o:"#fff"}};
+const st={len:3.6,materials:"film",tops:"ldsp",uppers:"std",colors:"cherry"};
+function seg(key,data,sw){
+  $("#"+key+"_").innerHTML=Object.entries(data).map(([k,v])=>`<label><input type="radio" name="${key}" value="${k}" ${st[key]==k?"checked":""} ${sw?`aria-label="${v.label}"`:""}><span ${sw?`style="--c:${v.f}"`:""}>${sw?"":v.label}</span></label>`).join("");
+  $("#"+key+"_").onchange=e=>{st[key]=e.target.value;render()};
+}
+seg("materials",CONFIG.materials);seg("tops",CONFIG.tops);seg("uppers",CONFIG.uppers);seg("colors",colors,true);
+$("#len").oninput=e=>{st.len=+e.target.value;render()};
+function price(){return st.len*(CONFIG.materials[st.materials].price*CONFIG.uppers[st.uppers].k+CONFIG.tops[st.tops].price)}
+function draw(){
+  // 1 м = 200 единиц; сцена 1240 x 560, пол на 530
+  const M=200,W=1240,F=530,L=st.len*M,x0=(W-L)/2,c=colors[st.colors],q=st.tops=="quartz";
+  const line="rgba(0,0,0,.28)",film=st.materials=="film";
+  const top=st.uppers=="high"?20:80, uh=st.uppers=="high"?190:130, wy=F-178;
+  let s=`<title id="sceneT">Кухня ${st.len.toFixed(1)} м, цвет ${c.label}</title><rect y="${F}" width="${W}" height="30" fill="${c.i}" opacity=".16"/>`;
+  const door=(x,y,w,h,handle="v")=>{let r=`<rect x="${x+1}" y="${y+1}" width="${w-2}" height="${h-2}" fill="${c.f}" stroke="${line}"/>`;
+    if(film&&w>30&&h>50)r+=`<rect x="${x+12}" y="${y+12}" width="${w-24}" height="${h-24}" fill="none" stroke="${line}" stroke-width="2"/>`;
+    if(handle=="v")r+=`<rect x="${x+w-9}" y="${y+h/2-14}" width="3" height="28" fill="#c9a86a"/>`;
+    if(handle=="h")r+=`<rect x="${x+w/2-16}" y="${y+7}" width="32" height="3" fill="#c9a86a"/>`;return r};
+  let x=x0;const fr=st.len>=2.6;
+  if(fr){const ty=st.uppers=="high"?20:80;s+=`<rect x="${x}" y="${ty}" width="120" height="${F-ty}" fill="${c.f}"/>`+door(x,ty,120,F-ty-190)+door(x,F-190,120,176);s+=`<rect x="${x}" y="${F-14}" width="120" height="14" fill="${c.i}"/>`;x+=120}
+  const run=x0+L-x,n=Math.max(2,Math.round(run/120)),mw=run/n,hob=Math.max(1,n-2),sink=0;
+  // фартук
+  s+=`<rect x="${x}" y="${st.uppers=="none"?wy-60:top+uh}" width="${run}" height="${st.uppers=="none"?60:wy-top-uh}" fill="${q?"#e9e6e1":"#fff"}" opacity="${q?1:.55}"/>`;
+  for(let i=0;i<n;i++){const mx=x+i*mw;
+    if(i==hob){s+=`<rect x="${mx+1}" y="${wy+13}" width="${mw-2}" height="150" fill="#1d2022"/><rect x="${mx+12}" y="${wy+52}" width="${mw-24}" height="80" rx="3" fill="#3b4246"/><rect x="${mx+14}" y="${wy+42}" width="${mw-28}" height="4" fill="#cfd3d5"/><circle cx="${mx+mw/2-14}" cy="${wy+27}" r="5" fill="#cfd3d5"/><circle cx="${mx+mw/2+14}" cy="${wy+27}" r="5" fill="#cfd3d5"/>`}
+    else if(i==sink)s+=door(mx,wy+12,mw/2,152)+door(mx+mw/2,wy+12,mw/2,152);
+    else if(i%2)for(let k=0;k<3;k++)s+=door(mx,wy+12+k*50.7,mw,50.7,"h");
+    else s+=door(mx,wy+12,mw,152);
+    if(st.uppers!="none"){if(i==hob)s+=`<path d="M${mx+mw/2-16} ${top}h32v${uh-34}l${mw/2-22} 24v10h-${mw-12}v-10l${mw/2-22} -24z" fill="#cfd3d5" stroke="${line}"/>`;
+      else if(st.uppers=="high")s+=door(mx,top,mw,60,"")+door(mx,top+60,mw,uh-60);else s+=door(mx,top,mw,uh)}
+  }
+  s+=`<rect x="${x}" y="${F-14}" width="${run}" height="14" fill="${c.i}"/><rect x="${x-(fr?0:4)}" y="${wy}" width="${run+4+(fr?0:4)}" height="12" fill="${q?"#f4f2ee":"#b98a5a"}" stroke="${line}"/>`;
+  const sx=x+mw/2;s+=`<path d="M${sx} ${wy}v-34q0-12 12-12t12 12v6" fill="none" stroke="#6f777b" stroke-width="5"/>`;
+  const hx=x+hob*mw+mw/2;s+=`<path d="M${hx-22} ${wy-24}h44v20q0 4-4 4h-36q-4 0-4-4z" fill="#e8e3da" stroke="${line}"/><path d="M${hx-26} ${wy-24}h52M${hx-5} ${wy-29}h10" stroke="#555" stroke-width="3"/>`;
+  $("#scene").innerHTML=s;
+  const phone=innerWidth<700,vw=phone?Math.max(L+60,560):W;
+  $("#scene").setAttribute("viewBox",`${(W-vw)/2} 0 ${vw} 560`);
+}
+function render(){
+  const c=colors[st.colors],r=document.documentElement.style;
+  r.setProperty("--front",c.f);r.setProperty("--wall",c.w);r.setProperty("--ink",c.i);r.setProperty("--on",c.o);
+  $("#lenO").textContent=st.len.toFixed(1).replace(".",",")+" м";$("#colorO").textContent=c.label;
+  const p=price(),r5=n=>Math.round(n/5000)*5000;
+  $("#sum").textContent=`${r5(p*.92).toLocaleString("ru-RU")} – ${fmt(r5(p*1.1))}`;draw();
+}
+for(const k in CONFIG.materials)$("#p_"+k).textContent="от "+fmt(CONFIG.materials[k].price);
+const days=CONFIG.steps.reduce((a,s)=>a+s.d,0);
+$("#timeH").textContent=`От замера до готовой кухни: ${days} рабочих дней`;
+$("#bars").innerHTML=CONFIG.steps.map(s=>`<div style="--d:${s.d}"><div class="bar"></div></div>`).join("");
+const dw=n=>n%10==1&&n%100!=11?"день":[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?"дня":"дней";
+$("#steps").innerHTML=CONFIG.steps.map(s=>`<li><h3>${s.t}</h3><span>${s.d} ${dw(s.d)}</span>${s.x}</li>`).join("");
+$("#form").onsubmit=e=>{e.preventDefault();const f=e.target,d=f.p.value.replace(/\D/g,"");
+  if(!f.n.value.trim()){$("#err").textContent="Напишите имя, чтобы мы знали, как обращаться.";return f.n.focus()}
+  if(d.length!=11){$("#err").textContent="В номере должно быть 11 цифр, например +7 701 123 45 67.";return f.p.focus()}
+  $("#err").textContent="";
+  const t=`Здравствуйте! Хочу записаться на замер кухни.\nИмя: ${f.n.value.trim()}\nТелефон: ${f.p.value}\nДлина: ${st.len.toFixed(1)} м\nФасады: ${CONFIG.materials[st.materials].label}, ${colors[st.colors].label}\nСтолешница: ${CONFIG.tops[st.tops].label}\nВерхние шкафы: ${CONFIG.uppers[st.uppers].label}\nРасчёт на сайте: ${$("#sum").textContent}${f.m.value.trim()?"\nКомментарий: "+f.m.value.trim():""}`;
+  if(CONFIG.whatsapp)window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`,"_blank","noopener");
+  else{$("#dlgT").textContent=t;$("#dlg").showModal()}};
+addEventListener("resize",draw);render();
+</script>
+</body>
+</html>
