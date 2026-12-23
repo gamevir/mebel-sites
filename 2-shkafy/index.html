@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сөре. Встроенные шкафы и гардеробные по вашим размерам, Алматы</title>
+<meta name="description" content="Встроенные шкафы на заказ в Алматы. Введите размеры ниши, разложите полки и ящики, узнайте цену.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+/* ===== НАСТРОЙКИ КЛИЕНТА: меняйте только этот блок ===== */
+const CONFIG = {
+  name: "Сөре",
+  whatsapp: "",                 // например "77011234567". Пока пусто, сайт работает в демо-режиме
+  phoneText: "+7 700 000 00 00",
+  address: "Алматы, адрес цеха",
+  hours: "Пн–Сб с 9:00 до 18:00",
+  m2: 62000,                    // корпус и полки, тенге за м² фасада
+  drawer: 24000,                // один ящик
+  doors: { slide: { label: "Купе", price: 38000 }, swing: { label: "Распашные", price: 30000 }, none: { label: "Без дверей", price: 0 } } // тенге за м²
+};
+</script>
+<style>
+:root{--ink:#1d2350;--wall:#dfe3f5;--ply:#e8c993;--ply2:#cfa566;--hot:#e8452c;--paper:#fbfbfe}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.5 "Sofia Sans","Segoe UI",sans-serif}
+h1,h2,h3,p{margin:0}
+h1,h2,.num{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:.9;letter-spacing:-.01em}
+h1{font-size:clamp(3.8rem,7.6vw,7.2rem)}
+h2{font-size:clamp(2.8rem,5.4vw,4.8rem)}
+h3{font-size:1.2rem;font-weight:700}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.app{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(400px,1fr);min-height:100vh}
+.stage{background:var(--wall);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:20px 28px}
+.stage svg{flex:1;min-height:0;width:100%}
+.stage p{font-size:1rem}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font-weight:700;font-size:1.5rem;text-decoration:none}
+.side{padding:20px 48px 48px;display:flex;flex-direction:column;gap:28px}
+.side .bar{min-height:44px}
+.dims{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{font-weight:600}
+input,textarea{font:inherit;color:inherit}
+.in{display:block;width:100%;margin-top:6px;padding:12px 14px;border:2px solid var(--ink);border-radius:0;background:#fff}
+.dims .in{font-size:1.5rem;font-weight:700}
+.hint{font-size:.98rem;min-height:1.5em;font-weight:400}
+.bad{color:#b3200b;font-weight:600}
+fieldset{border:0;padding:0;margin:0}legend{padding:0;font-weight:600;margin-bottom:8px}
+.tabs{display:flex;border:2px solid var(--ink)}
+.tabs label{flex:1;position:relative;text-align:center;cursor:pointer}
+.tabs label+label{border-left:2px solid var(--ink)}
+.tabs input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.tabs span{display:block;padding:12px 6px}
+.tabs input:checked+span{background:var(--ink);color:#fff}
+.tabs input:focus-visible+span{outline:3px solid var(--hot);outline-offset:3px}
+.fits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0;margin:0;list-style:none}
+.num{font-size:3rem;display:block}
+.price{font-size:clamp(3rem,5vw,4.4rem);font-variant-numeric:tabular-nums}
+.btn{display:inline-block;border:0;border-radius:0;background:var(--hot);color:#fff;font:700 1.15rem/1 "Sofia Sans",sans-serif;padding:20px 28px;cursor:pointer;text-decoration:none;text-align:center}
+.btn{background:#cf3520}.btn:hover{background:#ae2814}
+.ghost{background:none;border:2px solid var(--ink);color:var(--ink);font:600 1rem/1 "Sofia Sans",sans-serif;padding:11px 16px;cursor:pointer}
+.ghost:hover{background:var(--ink);color:#fff}
+.cell{cursor:pointer}.cell:hover .hit,.cell:focus-visible .hit{fill:rgb(232 69 44/.13)}.cell:focus-visible{outline:none}.cell:focus-visible .hit{stroke:var(--hot);stroke-width:4}
+.leaf{transition:transform .6s cubic-bezier(.6,0,.2,1),opacity .4s;pointer-events:auto}
+.w{width:min(1180px,100% - 48px);margin-inline:auto}
+section{padding:clamp(64px,9vw,120px) 0}
+.rooms{display:grid;grid-template-columns:repeat(12,1fr);gap:56px 32px;margin-top:48px}
+.rooms article{grid-column:span 6}
+.rooms svg{width:100%;display:block;margin-bottom:18px;background:var(--wall)}
+.rooms p{max-width:46ch;margin-top:6px}
+.rooms button{margin-top:14px}
+.dark{background:var(--ink);color:#fff}
+.dark .g{display:grid;grid-template-columns:1fr 1.5fr;gap:48px}
+.dark dl{margin:0}.dark dt{font-weight:700;font-size:1.2rem}.dark dd{margin:4px 0 26px;max-width:58ch}
+.send{display:grid;grid-template-columns:1fr 1.2fr;gap:48px}
+form{display:grid;gap:18px}
+footer{padding:28px 0 40px;display:flex;gap:8px 36px;flex-wrap:wrap}
+dialog{border:3px solid var(--ink);padding:30px;max-width:500px;color:var(--ink)}
+dialog::backdrop{background:rgb(29 35 80/.6)}dialog pre{white-space:pre-wrap;font:inherit;background:var(--wall);padding:16px}
+@media(max-width:940px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .side{order:-1;padding:16px 20px 24px;display:contents}
+ .side>*{margin:0 20px 24px}.side>.bar{order:-3;margin-top:16px;margin-bottom:0}.side>.head{order:-2}
+ .stage{position:relative;height:auto;order:-1;margin-bottom:24px;padding:14px 12px}.stage svg{height:auto;max-height:70vh;flex:none}
+ .rooms article{grid-column:1/-1}.dark .g,.send{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="app" id="top">
+  <div class="stage">
+    <div class="bar"><p>Нажмите на секцию, чтобы сменить наполнение</p><button class="ghost" id="toggle" type="button"></button></div>
+    <svg id="scene" viewBox="0 0 800 760" role="group" aria-label="Схема шкафа"></svg>
+  </div>
+  <div class="side">
+    <div class="bar"><a class="logo" href="#top" data-c="name"></a><a href="#send" data-c="phoneText"></a></div>
+    <div class="head"><h1>Шкаф точно в вашу нишу</h1><p style="margin-top:14px;max-width:44ch">От стены до стены и до самого потолка. Введите размеры, разложите полки и узнайте цену.</p></div>
+    <div><div class="dims">
+      <label>Ширина, см<input class="in" id="w" type="number" inputmode="numeric" min="80" max="400" value="240"></label>
+      <label>Высота, см<input class="in" id="h" type="number" inputmode="numeric" min="180" max="320" value="260"></label></div>
+      <div class="hint" id="hint" role="status"></div></div>
+    <fieldset><legend>Двери</legend><div class="tabs" id="doors"></div></fieldset>
+    <ul class="fits" id="fits"></ul>
+    <div aria-live="polite"><div class="num price" id="price"></div><p>Глубина 60 см, с доставкой и сборкой. Точную цену назовём после замера.</p></div>
+    <a class="btn" href="#send">Отправить этот шкаф на расчёт</a>
+  </div>
+</div>
+
+<main>
+<section><div class="w">
+  <h2>Начните с похожего</h2>
+  <div class="rooms" id="rooms"></div>
+</div></section>
+
+<section class="dark"><div class="w g">
+  <h2>Почему встроенный, а не готовый</h2>
+  <dl>
+    <dt>Нет щели сверху</dt><dd>Готовый шкаф высотой 220 см при потолке 270 оставляет полметра пустоты. Встроенный отдаёт это место под чемоданы и зимние одеяла.</dd>
+    <dt>Кривые стены не видны</dt><dd>Стены почти никогда не бывают ровными. Мы меряем нишу в нескольких точках и закрываем разницу доборными планками.</dd>
+    <dt>Внутри ваши вещи, а не средние</dt><dd>Платьям нужна высота от 140 см, рубашкам хватает 100. Считаем, чего у вас больше, и под это делим секции.</dd>
+    <dt>Когда лучше взять готовый</dt><dd>Если вы снимаете квартиру или скоро переезжаете. Встроенный шкаф делается под одну стену, на новом месте он не встанет.</dd>
+  </dl>
+</div></section>
+
+<section id="send"><div class="w send">
+  <div><h2>Пришлите размеры, ответим с ценой</h2><p style="margin-top:18px;max-width:40ch">Схема и размеры сверху добавятся сами. Если есть фото ниши, приложите его в чате.</p></div>
+  <form id="form" novalidate>
+    <label>Имя<input class="in" name="n" autocomplete="name"></label>
+    <label>Телефон<input class="in" name="p" type="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __"></label>
+    <div class="hint bad" id="err" role="alert"></div>
+    <button class="btn">Отправить в WhatsApp</button>
+  </form>
+</div></section>
+</main>
+<footer class="w"><span data-c="address"></span><span data-c="hours"></span><span data-c="phoneText"></span></footer>
+<dialog id="dlg"><h3>Демо-режим</h3><p>Номер WhatsApp не указан. С номером клиента откроется чат с таким сообщением:</p><pre id="dlgT"></pre><button class="btn" onclick="dlg.close()">Закрыть</button></dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll("[data-c]").forEach(e=>e.textContent=CONFIG[e.dataset.c]);
+const FILL={long:"Длинные вещи",two:"Две штанги",shelf:"Полки",draw:"Ящики и полки"},ORDER=Object.keys(FILL);
+const st={w:240,h:260,door:"slide",open:true,sec:["two","long","draw"]};
+const CL=["#e8452c","#1d2350","#f2b233","#5c7fd6","#2d8a6a","#f29ab0","#ffffff","#7b4a9e"];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const count=w=>Math.max(1,Math.round(w/80));
+function clothes(x,y,w,len,seed){let s=`<line x1="${x}" x2="${x+w}" y1="${y}" y2="${y}" stroke="#8d93b5" stroke-width="4"/>`;
+  const n=Math.max(2,Math.floor((w-14)/17));for(let i=0;i<n;i++){const k=(i*5+seed*3)%8,l=len*(.72+((i*7+seed*5)%6)/20),cx=x+12+i*((w-14)/n);
+   s+=`<path d="M${cx+5} ${y}v7l-6 9v${l-16}h13v-${l-16}l-7-9" fill="${CL[k]}" stroke="#1d2350" stroke-width="1"/>`}return s}
+function stack(x,y,w,seed){let s="";const c=Math.max(1,Math.floor(w/55)),bw=(w-10)/c-8;for(let j=0;j<c;j++)for(let i=0;i<2+((seed+j)%2);i++)s+=`<rect x="${x+8+j*(bw+8)}" y="${y-9*(i+1)}" width="${bw}" height="8" rx="3" fill="${CL[(seed+j*3+i*2)%8]}" stroke="#1d2350"/>`;return s}
+function inner(kind,x,y,w,h,k,seed){ // k = единиц в см
+  const t=5,sh=yy=>`<rect x="${x}" y="${yy}" width="${w}" height="${t}" fill="var(--ply2)"/>`;
+  let s="",a=y+38*k;s+=sh(a)+`<rect x="${x+w*.18}" y="${a-24*k}" width="${w*.6}" height="${24*k}" rx="4" fill="${CL[(seed+3)%8]}" stroke="#1d2350"/>`;
+  const r=y+h-a-t;
+  if(kind=="long"){s+=clothes(x,a+16,w,Math.min(r-50,150*k),seed)+`<path d="M${x+10} ${y+h}v-8q12-2 16-10h9v18z M${x+40} ${y+h}v-8q12-2 16-10h9v18z" fill="#1d2350"/>`}
+  if(kind=="two"){const m=a+t+r/2;s+=clothes(x,a+16,w,r/2-34,seed)+sh(m)+clothes(x,m+16,w,r/2-34,seed+2)}
+  if(kind=="shelf"){const n=Math.max(3,Math.round(r/(36*k)));for(let i=1;i<=n;i++){const yy=a+t+r*i/n;if(i<n)s+=sh(yy);s+=stack(x,yy,w,seed+i)}}
+  if(kind=="draw"){const dh=22*k,b=y+h-dh*3;for(let i=0;i<3;i++)s+=`<rect x="${x+2}" y="${b+i*dh+1}" width="${w-4}" height="${dh-2}" fill="var(--ply)" stroke="var(--ply2)" stroke-width="2"/><rect x="${x+w/2-14}" y="${b+i*dh+8}" width="28" height="4" fill="#1d2350"/>`;
+    const rr=b-a-t,n=Math.max(2,Math.round(rr/(34*k)));for(let i=1;i<=n;i++){const yy=a+t+rr*i/n;if(i<n)s+=sh(yy);s+=stack(x,yy,w,seed+i)}}
+  return s}
+function cabinet(o,ox,oy,k,ui){
+  const W=o.w*k,H=o.h*k,n=o.sec.length,t=6,sw=(W-t*(n+1))/n;
+  let s=`<rect x="${ox}" y="${oy}" width="${W}" height="${H}" fill="#f7e8cb"/>`;
+  o.sec.forEach((f,i)=>{const x=ox+t+i*(sw+t);const g=inner(f,x,oy+t,sw,H-t*2,k,i+1);
+    s+=ui?`<g class="cell" data-i="${i}" tabindex="0" role="button" aria-label="Секция ${i+1}: ${FILL[f]}. Сменить">${g}<rect class="hit" x="${x}" y="${oy+t}" width="${sw}" height="${H-2*t}" fill="transparent"/></g>`:g});
+  for(let i=0;i<=n;i++)s+=`<rect x="${ox+i*(sw+t)}" y="${oy}" width="${t}" height="${H}" fill="var(--ply)"/>`;
+  s+=`<rect x="${ox}" y="${oy}" width="${W}" height="${t}" fill="var(--ply)"/><rect x="${ox}" y="${oy+H-t}" width="${W}" height="${t}" fill="var(--ply)"/>`;
+  return s}
+function doorsSvg(ox,oy,k){if(st.door=="none")return"";
+  const W=st.w*k,H=st.h*k,n=st.door=="slide"?Math.max(2,Math.round(st.w/90)):st.sec.length*2,dw=W/n;let s="";
+  for(let i=0;i<n;i++){const sl=st.door=="slide";
+    const tr=st.open?(sl?`translate(${-i*dw}px,0)`:`scaleX(.0)`):"none";
+    const org=sl?"":`transform-origin:${i%2?ox+(i+1)*dw:ox+i*dw}px 0;`;
+    s+=`<g class="leaf" style="${org}transform:${tr};${st.open?"opacity:0;pointer-events:none":""}"><rect x="${ox+i*dw+1}" y="${oy}" width="${dw-2}" height="${H}" fill="#5c7fd6" stroke="#1d2350" stroke-width="2"/><rect x="${sl?ox+i*dw+10:i%2?ox+i*dw+7:ox+(i+1)*dw-11}" y="${oy+H/2-40}" width="4" height="80" fill="#1d2350"/></g>`}
+  return s}
+let K=2,OX=0,OY=0;
+function draw(){
+  K=Math.min(620/st.w,630/st.h);const W=st.w*K,H=st.h*K;OX=(800-W)/2+20;OY=690-H;
+  let s=`<rect x="0" y="690" width="800" height="70" fill="#1d2350" opacity=".12"/>`+cabinet(st,OX,OY,K,true)+`<g id="leaves">${doorsSvg(OX,OY,K)}</g>`;
+  s+=`<g stroke="#1d2350" stroke-width="2" fill="none"><path d="M${OX} 724H${OX+W}M${OX} 714v20M${OX+W} 714v20M${OX-28} ${OY}V690M${OX-38} ${OY}h20M${OX-38} 690h20"/></g><g fill="#1d2350" font-family="Sofia Sans" font-weight="700" font-size="22" text-anchor="middle"><text x="${OX+W/2}" y="752">${st.w} см</text><text transform="translate(${OX-40} ${OY+H/2}) rotate(-90)">${st.h} см</text></g>`;
+  $("#scene").innerHTML=s}
+function stats(){const u=(st.w-3*(st.sec.length+1))/st.sec.length;let hang=0,sh=0,dr=0;
+  const r=st.h-41;st.sec.forEach(f=>{sh++;if(f=="long")hang+=u;if(f=="two"){hang+=u*2;sh++}if(f=="shelf")sh+=Math.max(3,Math.round(r/36))-1;if(f=="draw"){dr+=3;sh+=Math.max(2,Math.round((r-66)/34))-1}});
+  return{items:Math.round(hang/4/5)*5,sh,dr}}
+function price(){const a=st.w*st.h/1e4;return Math.round((a*(CONFIG.m2+CONFIG.doors[st.door].price)+stats().dr*CONFIG.drawer)/5000)*5000}
+function info(){const s=stats();
+  $("#fits").innerHTML=`<li><span class="num">${s.items}</span>вещей на плечиках</li><li><span class="num">${s.sh}</span>полок</li><li><span class="num">${s.dr}</span>ящиков</li>`;
+  $("#price").textContent="≈ "+price().toLocaleString("ru-RU")+" ₸";
+  $("#toggle").hidden=st.door=="none";$("#toggle").textContent=st.open?"Закрыть двери":"Открыть двери"}
+function render(){draw();info()}
+function fit(){const n=count(st.w);while(st.sec.length<n)st.sec.push(ORDER[st.sec.length%4]);st.sec.length=n}
+$("#doors").innerHTML=Object.entries(CONFIG.doors).map(([k,v])=>`<label><input type="radio" name="d" value="${k}" ${k==st.door?"checked":""}><span>${v.label}</span></label>`).join("");
+$("#doors").onchange=e=>{st.door=e.target.value;render()};
+$("#toggle").onclick=()=>{st.open=!st.open;const g=$("#leaves");// меняем стили на месте, чтобы сработала анимация
+  const tmp=document.createElementNS("http://www.w3.org/2000/svg","g");tmp.innerHTML=doorsSvg(OX,OY,K);[...g.children].forEach((l,i)=>l.setAttribute("style",tmp.children[i].getAttribute("style")));info()};
+const size=()=>{const w=+$("#w").value,h=+$("#h").value,bad=!(w>=80&&w<=400)?"Ширина от 80 до 400 см":!(h>=180&&h<=320)?"Высота от 180 до 320 см":"";
+  $("#hint").textContent=bad;$("#hint").className="hint"+(bad?" bad":"");if(bad)return;st.w=w;st.h=h;fit();render()};
+$("#w").oninput=$("#h").oninput=size;
+["w","h"].forEach(id=>$("#"+id).onblur=e=>{const i=e.target;i.value=clamp(Math.round(+i.value||st[id]),+i.min,+i.max);size()});
+const next=c=>{const i=+c.dataset.i;st.sec[i]=ORDER[(ORDER.indexOf(st.sec[i])+1)%4];render();$("#hint").className="hint";$("#hint").textContent=`Секция ${i+1}: ${FILL[st.sec[i]].toLowerCase()}`;return i};
+$("#scene").onclick=e=>{const c=e.target.closest(".cell");if(c)next(c)};
+$("#scene").onkeydown=e=>{const c=e.target.closest(".cell");if(c&&(e.key=="Enter"||e.key==" ")){e.preventDefault();const i=next(c);$(`.cell[data-i="${i}"]`).focus()}};
+const PRE=[
+ {t:"Прихожая",x:"Верхняя одежда в одной секции, обувь и шапки на полках. Помещается в нишу у входа.",w:160,h:260,door:"slide",sec:["long","shelf"]},
+ {t:"Спальня на двоих",x:"У каждого своя половина с двумя штангами, посередине ящики для белья.",w:280,h:270,door:"swing",sec:["two","draw","two","long"].slice(0,4)},
+ {t:"Детская",x:"Много полок и ящиков, до которых ребёнок достаёт сам. Верх под вещи на вырост.",w:180,h:250,door:"swing",sec:["draw","two"]},
+ {t:"Гардеробная без дверей",x:"Отдельная комната или угол за шторой. Без дверей выходит дешевле.",w:340,h:270,door:"none",sec:["two","long","shelf","draw"]}];
+$("#rooms").innerHTML=PRE.map((p,i)=>{const n=count(p.w);p.sec=p.sec.slice(0,n);const k=250/Math.max(p.h,260),W=p.w*k;return`<article><svg viewBox="0 0 560 300" aria-hidden="true"><rect y="280" width="560" height="20" fill="#1d2350" opacity=".12"/>${cabinet(p,(560-W)/2,280-p.h*k,k,false)}</svg><h3>${p.t}, ${p.w} × ${p.h} см</h3><p>${p.x}</p><button class="ghost" data-p="${i}" type="button">Взять за основу</button></article>`}).join("");
+$("#rooms").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;const p=PRE[b.dataset.p];Object.assign(st,{w:p.w,h:p.h,door:p.door,open:true,sec:[...p.sec]});fit();$("#w").value=p.w;$("#h").value=p.h;$(`#doors input[value=${p.door}]`).checked=true;$("#hint").textContent="";render();scrollTo({top:0})};
+$("#form").onsubmit=e=>{e.preventDefault();const f=e.target;
+  if(!f.n.value.trim()){$("#err").textContent="Напишите имя, чтобы мы знали, как обращаться.";return f.n.focus()}
+  if(f.p.value.replace(/\D/g,"").length!=11){$("#err").textContent="В номере должно быть 11 цифр, например +7 701 123 45 67.";return f.p.focus()}
+  $("#err").textContent="";
+  const t=`Здравствуйте! Нужен расчёт шкафа.\nИмя: ${f.n.value.trim()}\nТелефон: ${f.p.value}\nРазмер: ${st.w} × ${st.h} см\nДвери: ${CONFIG.doors[st.door].label}\nСекции слева направо: ${st.sec.map(s=>FILL[s].toLowerCase()).join(", ")}\nРасчёт на сайте: ${$("#price").textContent}`;
+  if(CONFIG.whatsapp)window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`,"_blank","noopener");
+  else{$("#dlgT").textContent=t;$("#dlg").showModal()}};
+fit();render();
+</script>
+</body>
+</html>
